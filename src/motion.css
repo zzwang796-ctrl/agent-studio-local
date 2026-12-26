@@ -1,0 +1,58 @@
+/* Match the refreshed Paperclip motion rhythm and ease-out on direct manipulation. */
+.segments{position:relative;isolation:isolate}
+.segments>button{position:relative;z-index:1}
+.segments[data-aligned]:before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:var(--indicator-width);transform:translateX(var(--indicator-left));background:var(--high);border-radius:6px;box-shadow:0 1px 4px #0001;transition:transform var(--normal) var(--out),width var(--normal) var(--out)}
+:root[data-theme=light] .segments[data-aligned]:before{background:var(--bg);box-shadow:0 1px 4px #0002}
+.segments:is(.seg,.toggle)[data-aligned]>button[aria-pressed=true]{background:transparent;box-shadow:none;color:var(--fg)}
+.segments.version-toggle:before{top:2px;bottom:2px}
+.segments.mode-tabs[data-aligned]:before,:root[data-theme=light] .segments.mode-tabs[data-aligned]:before{top:auto;bottom:-1px;height:2px;background:var(--fg);box-shadow:none}
+.segmented-label,.toggle button{white-space:nowrap}
+.first-task{flex:none;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:modal-show var(--normal) var(--out)}
+  dialog[open]::backdrop,.shade{animation:focus-in var(--fast) var(--ease)}
+  dialog[data-leaving]::backdrop{animation:focus-out 135ms ease-in both}
+  .pop,.toast,.expanded-tools,.steps-expand,.key-area,.message-search{animation:details-in var(--fast) var(--out)}
+  .delivery-notice{animation:notice-open var(--normal) var(--out)}
+  .notice-btn>span,.ink-dot{animation:pop-in var(--normal) var(--out)}
+  .project-progress .meter i{animation:meter-show var(--slow) var(--out);transform-origin:left}
+  .step-strip,.recording{animation:focus-in var(--normal) var(--out)}
+  .expanded-tools{transform-origin:top right}
+  :root[data-scene=pane] .topbar,:root[data-scene=page] .topbar{view-transition-name:toolbar}
+  :root[data-scene=pane] .sidebar,:root[data-scene=page] .sidebar{view-transition-name:navigation}
+  :root[data-scene=pane] .right-wrap,:root[data-scene=page] .right-wrap{view-transition-name:conversation}
+  :root[data-scene=layout] .task-top{view-transition-name:layout-tools}
+  :root[data-scene=page] .map{view-transition-name:chart}
+  :root[data-scene=page] .project-bar{view-transition-name:project}
+  :root[data-scene]::view-transition-group(*){animation-duration:210ms;animation-timing-function:var(--out)}
+  :root[data-scene]::view-transition-old(root){animation:focus-out 130ms var(--ease) both}
+  :root[data-scene]::view-transition-new(root){animation:focus-in var(--fast) var(--ease) both}
+  :root[data-scene=pane]::view-transition-new(navigation):only-child{animation:open-left 220ms var(--out)}
+  :root[data-scene=pane]::view-transition-old(navigation):only-child{animation:open-left var(--fast) ease-in reverse both}
+  :root[data-scene=pane]::view-transition-new(conversation):only-child{animation:open-right 220ms var(--out)}
+  :root[data-scene=pane]::view-transition-old(conversation):only-child{animation:open-right var(--fast) ease-in reverse both}
+  :root[data-scene=pane] .show-chat .right-wrap{animation:none}
+  :root[data-scene=page]::view-transition-new(root),:root[data-scene=layout]::view-transition-new(root){animation:detail-page 205ms var(--out) both}
+  :root[data-scene=theme]::view-transition-old(root){animation:none}
+  :root[data-scene=theme]::view-transition-new(root){animation:focus-in 210ms var(--ease) both;mix-blend-mode:normal}
+}
+@keyframes pop-in{from{opacity:.5;scale:.75}}
+@keyframes focus-in{from{opacity:0}}
+@keyframes focus-out{to{opacity:0}}
+@keyframes modal-show{from{opacity:.2;transform:translateY(6px) scale(.988)}}
+@keyframes details-in{from{opacity:0;translate:0 -4px}}
+@keyframes notice-open{from{opacity:.1;transform:translateY(-8px)}}
+@keyframes open-left{from{opacity:0;transform:translateX(-24px)}}
+@keyframes open-right{from{opacity:0;transform:translateX(24px)}}
+@keyframes detail-page{from{opacity:0;transform:translateY(4px)}}
+@keyframes meter-show{from{transform:scaleX(.25)}}
+
+.motion-setting{display:flex;gap:12px;align-items:center;cursor:pointer;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.motion-setting small{display:block;margin-top:4px;line-height:1.6}
+.motion-setting input[role=switch]{appearance:none;display:block;position:relative;flex:none;cursor:pointer;width:34px;height:20px;padding:3px;background:var(--heavy);border-radius:15px;transition:background-color var(--fast)}
+.motion-setting input[role=switch]:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:transform var(--fast) var(--ease)}
+.motion-setting input[role=switch]:checked{background:var(--fg)}
+.motion-setting input[role=switch]:checked:before{transform:translateX(14px)}
+.motion-setting input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:root[data-reduce] *,:root[data-reduce] *:before,:root[data-reduce] *:after,:root[data-reduce] dialog::backdrop{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){dialog::backdrop{animation:none!important}}
